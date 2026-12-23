@@ -18,3 +18,11 @@ class RADEModule(ExecModule):
             Format.SHORT,
             ["webrx_rade_decode"]
         )
+
+class RADE2Module(ExecModule):
+    def __init__(self):
+        super().__init__(
+            Format.SHORT,
+            Format.SHORT,
+            ["webrx_rade_decode", "--v2"]
+        )

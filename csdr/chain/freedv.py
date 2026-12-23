@@ -1,5 +1,5 @@
 from csdr.chain.demodulator import BaseDemodulatorChain, FixedIfSampleRateChain, FixedAudioRateChain
-from csdr.module.freedv import FreeDVModule, RADEModule
+from csdr.module.freedv import FreeDVModule, RADEModule, RADE2Module
 from pycsdr.modules import RealPart, Agc, Convert
 from pycsdr.types import Format
 
@@ -38,6 +38,29 @@ class RADE(BaseDemodulatorChain, FixedIfSampleRateChain, FixedAudioRateChain):
             Agc(Format.FLOAT),
             Convert(Format.FLOAT, Format.SHORT),
             RADEModule(),
+            agc,
+        ]
+        super().__init__(workers)
+
+    def getFixedIfSampleRate(self) -> int:
+        return 8000
+
+    def getFixedAudioRate(self) -> int:
+        return 8000
+
+    def supportsSquelch(self) -> bool:
+        return False
+
+class RADE2(BaseDemodulatorChain, FixedIfSampleRateChain, FixedAudioRateChain):
+    def __init__(self):
+        agc = Agc(Format.SHORT)
+        agc.setMaxGain(30)
+        agc.setInitialGain(3)
+        workers = [
+            RealPart(),
+            Agc(Format.FLOAT),
+            Convert(Format.FLOAT, Format.SHORT),
+            RADE2Module(),
             agc,
         ]
         super().__init__(workers)

@@ -655,6 +655,9 @@ class DspManager(SdrSourceEventClient, ClientDemodulatorSecondaryDspEventClient)
         elif demod in ["radel", "radeu"]:
             from csdr.chain.freedv import RADE
             return RADE()
+        elif demod in ["rade2"]:
+            from csdr.chain.freedv import RADE2
+            return RADE2()
         elif demod == "dab":
             from csdr.chain.dablin import Dablin
             return Dablin(self.props["dab_output_rate"])
